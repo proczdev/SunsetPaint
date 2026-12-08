@@ -4,6 +4,7 @@ document.querySelector('.download-meta>span').textContent='v'+config.version;
 document.querySelector('.machine-label').textContent='SUNSET PAINT / '+config.version;
 document.querySelectorAll('[data-github]').forEach(a=>a.href=config.repository);
 document.querySelectorAll('[data-download]').forEach(a=>a.href=`${config.repository}/releases/latest/download/${config.installerAsset}`);
+document.querySelectorAll('[data-android-download]').forEach(a=>a.href=`${config.repository}/releases/download/${config.androidTag}/${config.androidAsset}`);
 document.querySelectorAll('[data-doc]').forEach(a=>a.href=`${config.repository}/blob/${config.branch}/${a.dataset.doc}`);
 const soundToggle=document.querySelector('#sound-toggle'),volume=document.querySelector('#sound-volume');
 function soundUI(){const muted=!SunsetSound.enabled;soundToggle.setAttribute('aria-pressed',String(muted));soundToggle.setAttribute('aria-label',muted?'Enable click sounds':'Mute click sounds');soundToggle.querySelector('span').textContent=muted?'Sound off':'Sound on';volume.value=SunsetSound.volume;document.querySelector('#sound-volume-value').textContent=SunsetSound.volume+'%';setRange(volume)}
